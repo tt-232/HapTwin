@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HapTwin | Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction</title>
+<meta name="description" content="HapTwin reconstructs a force-grounded articulated twin from a single natural hand interaction recorded with RGB-D cameras and a fingertip force sensor.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction">
+<meta property="og:description" content="A force-grounded articulated twin from one natural hand interaction, with an interactive demo of the learned resistance law.">
+<meta property="og:image" content="assets/fig/teaser.webp">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+
+<body>
+
+<header class="site-nav">
+  <a class="site-mark" href="#top">
+    <img src="assets/img/logo.svg" alt="" width="26" height="26">
+    <span class="wordmark"><span class="hap">Hap</span><span class="twin">Twin</span></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#demo">Interactive Twin</a>
+    <a href="#video">Video</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <h1><span class="wordmark"><span class="hap">Hap</span><span class="twin">Twin</span></span>: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction</h1>
+
+  <div class="authors">
+    <span>Tiantian Wei<sup>1,3</sup></span>
+    <span>Junsheng Ding<sup>2,†</sup></span>
+    <span>Luca Collorone<sup>1,3</sup></span>
+    <span>Weihang Li<sup>1,3</sup></span>
+    <span>Yordanka Velikova<sup>1,3</sup></span>
+    <span>Benjamin Busam<sup>1,3</sup></span>
+  </div>
+  <div class="affiliations">
+    <span><sup>1</sup><img class="logo tum" src="assets/img/logos/tum.svg" alt="">Technical University of Munich</span>
+    <span><sup>2</sup><img class="logo bremen" src="assets/img/logos/bremen.svg" alt="">University of Bremen</span>
+    <span><sup>3</sup><img class="logo mcml" src="assets/img/logos/mcml.png" alt="">MCML</span>
+    <span class="corr-note"><sup>†</sup>Corresponding author</span>
+  </div>
+  <div class="emails">
+    <span>{tiantian.wei, b.busam}@tum.de</span>
+    <span>jding@uni-bremen.de</span>
+  </div>
+
+  <div class="resource-links">
+    <a class="button primary" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.5 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg>Interactive Twin</a>
+    <a class="button primary" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>Video</a>
+    <span class="button soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>arXiv <small>(Soon)</small></span>
+    <span class="button soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg>Code <small>(Soon)</small></span>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Teaser">
+  <figure class="figure">
+    <a href="assets/fig/teaser.webp" target="_blank" rel="noopener"><img src="assets/fig/teaser.webp" width="2400" height="826" alt="Teaser: an interactive twin of a microwave door in the centre, surrounded by four cards: a single natural hand interaction, the resistance law, force-aware robot planning, and generalization to unseen contacts."></a>
+  </figure>
+
+  <div class="stat-grid">
+    <article class="stat">
+      <span class="stat-value">1</span>
+      <h3>Hand Interaction per Twin</h3>
+      <p>5.8 to 10.5&nbsp;s of RGB-D video and fingertip force</p>
+    </article>
+    <article class="stat">
+      <span class="stat-value">2.9<small>×</small></span>
+      <h3>Lower Contact-Force Error</h3>
+      <p>Than the strongest baseline, over nine interactions with four real objects</p>
+    </article>
+    <article class="stat">
+      <span class="stat-value">0.96</span>
+      <h3>Force Correlation</h3>
+      <p>Mean Pearson <i>r</i> between predicted and measured contact force</p>
+    </article>
+    <article class="stat">
+      <span class="stat-value">12<small>/ 12</small></span>
+      <h3>Plans Transfer to Newton</h3>
+      <p>Every plan closes the part in a standard robot simulator</p>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" id="demo">
+  <div class="section-heading">
+    <h2>Interactive Twin</h2>
+    <p class="section-lede">Four twins, each learned from one hand interaction. The clip on the left shows drags that the twin never saw: at the trained contact point, at unseen points, in an unseen direction. On the right, push or pull the twin yourself, anywhere and in any direction.</p>
+  </div>
+
+  <div class="demo" data-demo>
+    <div class="demo-objects" data-el="objects" role="tablist" aria-label="Object"></div>
+
+    <div class="demo-split">
+    <figure class="demo-tutorial">
+      <video data-el="tutorial" muted loop playsinline preload="none" aria-label="Tutorial: a mouse drag on the twin at the trained contact point, at unseen contact points, and in an unseen direction, with the predicted contact force."></video>
+      <span class="tutorial-chip">All actions unseen · no refitting</span>
+      <figcaption class="pane-title">How It Works<small>Mouse drags at trained and unseen points</small></figcaption>
+    </figure>
+    <div class="demo-stage" data-el="stage" tabindex="0" aria-label="3D twin. Drag the part to push it, drag the background or use the arrow keys to rotate the view.">
+      <canvas data-el="gl"></canvas>
+      <canvas data-el="overlay"></canvas>
+      <div class="demo-panes" data-el="panes"></div>
+      <div class="demo-dial" data-el="dial" hidden aria-hidden="true">
+        <svg viewBox="0 0 60 24"><path d="M9.1 17.2A34 34 0 0 1 50.9 17.2"/><circle data-k cx="9.1" cy="17.2" r="4.5"/></svg>
+      </div>
+      <p class="demo-hint" data-el="hint"></p>
+      <div class="demo-gate" data-el="gate">
+        <img data-el="poster" alt="">
+        <button class="button primary" type="button" data-el="load" disabled>Load 3D Twin <small data-el="loadSize"></small></button>
+        <p data-el="gateNote">WebGL2 · desktop recommended</p>
+      </div>
+      <div class="demo-loading" data-el="loading" hidden>
+        <span data-el="loadtext">Loading 3D Gaussians…</span>
+        <span class="demo-progress"><i data-el="progress"></i></span>
+      </div>
+    </div>
+    </div>
+
+    <div class="demo-bar">
+      <div class="demo-bar-side">
+        <button class="demo-play" type="button" data-el="play" data-playing="0" aria-label="Play or pause the tutorial clip">
+          <svg class="i-play" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 14 14"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>
+        </button>
+        <span class="demo-bar-note">Trained point, unseen points, unseen direction · no refitting</span>
+      </div>
+      <div class="demo-bar-side">
+        <label class="demo-gain" data-el="gainBox">
+          <span>Force Gain <output data-el="gainOut"></output></span>
+          <input type="range" data-el="gain" step="0.05" aria-label="Force per centimetre of drag">
+        </label>
+        <button class="button" type="button" data-el="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="demo-plot">
+      <div class="demo-legend" data-el="legend"></div>
+      <div class="demo-chart" data-el="chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="video">
+  <div class="section-heading"><h2>Video</h2></div>
+  <figure class="figure video">
+    <video data-video src="assets/video/haptwin.mp4" poster="assets/video/haptwin.webp" width="1920" height="1080" controls playsinline preload="none"></video>
+  </figure>
+</section>
+
+<section class="section wrap" id="results">
+  <div class="section-heading">
+    <h2>Results</h2>
+    <p class="section-lede">Each twin replays its recorded hand action open loop, and its predicted contact force is compared with the sensor.</p>
+  </div>
+
+  <div class="compare" data-compare>
+    <div class="compare-takes" data-el="takes" role="tablist" aria-label="Take"></div>
+    <video data-el="video" width="1472" height="980" muted loop playsinline preload="none" aria-label="The camera video and the open-loop replay of our twin and four baselines, each with its predicted contact force over the measured force."></video>
+    <div class="compare-bar">
+      <button class="demo-play" type="button" data-el="play" data-playing="0" aria-label="Play or pause the clip">
+        <svg class="i-play" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 14 14"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>
+      </button>
+      <div class="compare-track" data-el="track" role="slider" tabindex="0" aria-label="Position in the clip" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-el="fill"></i></div>
+      <output data-el="time">0.0 s</output>
+    </div>
+  </div>
+
+  <div class="bars">
+    <h4>Mean Contact-Force RMSE</h4>
+    <p class="bars-sub">Nine takes, four objects · lower is better</p>
+    <div data-chart="force-mean"></div>
+  </div>
+
+  <details class="disclosure wide">
+    <summary>All Nine Takes</summary>
+    <figure class="table-card">
+      <div class="table-scroll" data-table="force" tabindex="0" role="region" aria-label="Force results per take, scroll horizontally on small screens"></div>
+      <figcaption class="table-note">RMSE of the generalized contact force in N·m (N for the drawer) and Pearson correlation <i>r</i> with the measured force. (A)–(D) are baselines, (E) and (F) ablations. The last row is the mean over the takes, with each RMSE as a multiple of ours.</figcaption>
+    </figure>
+  </details>
+
+  <div class="card-grid">
+    <article class="card">
+      <h3>Runs in a Standard Robot Simulator</h3>
+      <p>Plans computed on our twin are executed unchanged in Newton. All 12 close the part in both simulators, with a force gap of at most 0.05&nbsp;N·m (0.33&nbsp;N for the drawer).</p>
+      <div class="table-card">
+        <div class="table-scroll" data-table="sim2sim" tabindex="0" role="region" aria-label="Cross-simulator comparison"></div>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Generalizes to an Unseen Contact Point</h3>
+      <p>A twin learned at one contact point predicts the latch force at another, about twice the force at half the lever arm, with <i>r</i> = 0.96 against the sensor.</p>
+      <a href="assets/fig/cosim.webp" target="_blank" rel="noopener"><img src="assets/fig/cosim.webp" width="1400" height="930" loading="lazy" alt="The two interactions at the contact points CP1 and CP2, and the contact force over door angle of both twins under the robot plans at CP1 and CP2."></a>
+    </article>
+  </div>
+</section>
+
+<div class="band">
+<section class="section wrap" id="method">
+  <div class="section-heading"><h2>Method</h2></div>
+
+  <figure class="figure">
+    <a href="assets/fig/pipeline.webp" target="_blank" rel="noopener"><img src="assets/fig/pipeline.webp" width="2400" height="773" loading="lazy" alt="Overview of the method in three panels: hand interaction and initial twin, resistance-law learning, motion and force prediction."></a>
+  </figure>
+
+  <div class="step-grid">
+    <article class="step">
+      <h3><b>a</b>Hand Interaction and Initial Twin</h3>
+      <p>RGB-D cameras and a fingertip force sensor record one natural interaction. We reconstruct the Gaussians, the joint, and the simulation particles.</p>
+    </article>
+    <article class="step">
+      <h3><b>b</b>Resistance-Law Learning</h3>
+      <p>The measured force drives a finger pad on the part surface. Differentiable rollouts fit a free-form resistance law to the images, the poses, and the force.</p>
+    </article>
+    <article class="step">
+      <h3><b>c</b>Motion and Force Prediction</h3>
+      <p>The twin predicts the part motion and the contact force for new actions, also at an unseen contact point, without refitting.</p>
+    </article>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p><span class="wordmark"><span class="hap">Hap</span><span class="twin">Twin</span></span></p>
+  <a href="#top">Back to Top ↑</a>
+</footer>
+
+<script src="data/results.js"></script>
+<script src="data/demo-config.js"></script>
+<script src="data/compare.js"></script>
+<script src="js/results.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/site.js"></script>
+<script src="js/twin-sim.js"></script>
+<script src="js/twin-view.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>
